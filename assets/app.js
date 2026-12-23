@@ -205,6 +205,7 @@
     if (!okName || !okPhone) { status.textContent = 'Проверьте поля, выделенные выше.'; (okName ? form.elements.phone : form.elements.name).focus(); return }
     const text = `Здравствуйте, Наталья! Меня зовут ${name}. Хочу записаться: ${form.elements.format.value}. Мой номер: ${phone}.`
     status.textContent = 'Открываю WhatsApp с готовым сообщением. Если не открылся, нажмите кнопку ещё раз.'
+    if (window.sendFormGoal) window.sendFormGoal(form.elements.format.value)
     open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`, '_blank', 'noopener')
   })
 })()
